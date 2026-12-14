@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         REGISTRY = "localhost:5000"
-        IMAGE_NAME = "anil-demo-app"
+        IMAGE_NAME = "student-demo-app"
     }
 
     stages {
@@ -36,6 +36,9 @@ pipeline {
     post {
         success {
             echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+        }
+        failure {
+            echo 'Pipeline failed. Check the build log for details.'
         }
     }
 }
